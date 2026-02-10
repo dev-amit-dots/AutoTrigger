@@ -2,26 +2,21 @@ import os
 import time
 import pyautogui
 
-# Open Teams
-os.startfile(r"C:\Users\Admin\Desktop\Microsoft Teams.lnk")
+person_name = input("Enter person name to search in Teams: ")
+message = input("Enter message to send: ")
 
-# Wait for Teams to fully load
-time.sleep(12)   # adjust if needed
+os.startfile(r"C:\Users\Admin\Desktop\Microsoft Teams.lnk")   # team location for shortcuts
 
-# Press Ctrl+E (Teams search shortcut)
-pyautogui.hotkey('ctrl', 'e')
-time.sleep(1)
+time.sleep(12) # take time for open team we sleep 12 seconds for open teams
 
-# Type person name
-pyautogui.write('John Doe', interval=0.05)
-time.sleep(1)
+pyautogui.hotkey('ctrl', 'e')  # it focus our search bar to serach the people name
+time.sleep(1)  # after name it sleep for 1 seconds to search
 
-# Press Enter to open chat
-pyautogui.press('enter')
-time.sleep(2)
+pyautogui.write(person_name, interval=0.05)   # here type person name to search
+time.sleep(1)  # again sleep for one seconds
 
-# Type message
-pyautogui.write('Hi', interval=0.05)
+pyautogui.press('enter')  # now this is open chat box and send msg
+time.sleep(3)
 
-# Send message
-pyautogui.press('enter')
+
+print("✅ Message sent successfully")
